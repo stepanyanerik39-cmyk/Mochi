@@ -4,7 +4,7 @@
 1. User profiles under `/users/{userId}` are strictly private to `{userId}` (`request.auth.uid == userId`) with verified email (`request.auth.token.email_verified == true`), and no blanket `list` access is allowed.
 2. Subscription entitlements under `/users/{userId}/entitlements/float_mochi` require a valid `stripeSessionId` (`^cs_[a-zA-Z0-9_]+$`), `stripeSubscriptionId` (`^sub_[a-zA-Z0-9_]+$`), `amountCents == 200` ($2/month), `currency == 'usd'`, valid `status`, bounded `currentPeriodEnd`, server-signed 64-128 hex HMAC `receiptToken`, and server timestamps (`unlockedAt` immutable, `updatedAt == request.time`).
 3. Legacy `/users/{userId}/entitlements/mochi_code` remains read-compatible with immutable `$4` (`amountCents == 400`) rules.
-4. User preferences under `/users/{userId}/settings/{settingId}` enforce bounded string lengths (`behaviorPrompt <= 2000`), valid enums (`voiceName`, `visionPolicy`), valid numeric `scale` (`0.5 <= scale <= 2.0`), and server-timestamped `updatedAt`.
+4. User preferences under `/users/{userId}/settings/{settingId}` enforce bounded string lengths (`behaviorPrompt <= 2000`), valid enums (`voiceName`, `visionPolicy`), valid numeric web-companion `scale` (`0.5 <= scale <= 2.0`, distinct from the desktop overlay/CLI `0.45 <= scale <= 1.40`), and server-timestamped `updatedAt`.
 5. Only the verified owner account (`admin@example.com` with `email_verified == true`) is recognized as owner override.
 
 ## 2. Adversarial Payloads Tested ("Dirty Dozen")

@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile for Gmail/iCloud sign-in.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "provider", "createdAt", "updatedAt"]
+    },
+    "FloatMochiEntitlement": {
+      "title": "FloatMochiEntitlement",
+      "description": "Server-verified Stripe $2/month subscription proof unlocking Float Mochi always-on-top mode.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "product": {
+          "type": "string",
+          "enum": ["float-mochi"],
+          "maxLength": 40
+        },
+        "stripeSessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200,
+          "pattern": "^cs_[a-zA-Z0-9_]+$"
+        },
+        "stripeCustomerId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "stripeSubscriptionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200,
+          "pattern": "^sub_[a-zA-Z0-9_]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "trialing", "past_due", "canceled"],
+          "maxLength": 24
+        },
+        "amountCents": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["usd"],
+          "maxLength": 8
+        },
+        "currentPeriodEnd": {
+          "type": "number"
+        },
+        "cancelAtPeriodEnd": {
+          "type": "boolean"
+        },
+        "receiptToken": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "product",
+        "stripeSessionId",
+        "stripeCustomerId",
+        "stripeSubscriptionId",
+        "status",
+        "amountCents",
+        "currency",
+        "currentPeriodEnd",
+        "cancelAtPeriodEnd",
+        "receiptToken",
+        "unlockedAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synced companion settings (persona, voice, scale, vision policy, Mandarin mode).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "behaviorPrompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "mandarinMode": {
+          "type": "boolean"
+        },
+        "autoSpeak": {
+          "type": "boolean"
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Puck", "Kore", "Zephyr", "Fenrir", "Charon"],
+          "maxLength": 32
+        },
+        "visionPolicy": {
+          "type": "string",
+          "enum": ["auto", "always", "off"],
+          "maxLength": 16
+        },
+        "scale": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "behaviorPrompt", "mandarinMode", "autoSpeak", "voiceName", "visionPolicy", "scale", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile owned strictly by {userId}."
+    },
+    "/users/{userId}/entitlements/{entitlementId}": {
+      "schema": { "$ref": "#/entities/FloatMochiEntitlement" },
+      "description": "Server-verified Stripe subscription receipts unlocking Float Mochi ($2/month plan)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User's synced companion behavior and voice settings."
+    }
+  }
+}

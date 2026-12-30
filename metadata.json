@@ -1,0 +1,6 @@
+{
+  "name": "Mochi Desk",
+  "description": "Low-latency desktop AI companion simulator and modular PySide6 Python blueprint with event-driven screen vision, voice I/O, and bilingual Mandarin CS study support.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
